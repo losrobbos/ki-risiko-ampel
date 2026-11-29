@@ -1,0 +1,20 @@
+:root{--bg:#eef1f4;--card:#fff;--fg:#17202a;--mut:#5b6773;--line:#d5dbe1;--g:#2f9e6b;--y:#d9a82b;--o:#e0782b;--r:#cf3a3a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1419;--card:#18202a;--fg:#e8edf2;--mut:#93a0ad;--line:#2b3642}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 64px}
+h1,h2{font-family:"Iowan Old Style",Georgia,serif;font-weight:600}h1{font-size:2rem;margin:0 0 16px}
+h2{font-size:1.2rem;margin:32px 0 12px}h2 small{font:400 .85rem system-ui;color:var(--mut);margin-left:8px}h3{font-size:1rem;margin:0}
+.top{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+@media (max-width:600px){.top{grid-template-columns:1fr}}
+.matrix{display:grid;grid-template-columns:repeat(3,44px);grid-auto-rows:44px;gap:4px;position:relative;padding:0 0 22px 22px}
+.cell{border-radius:6px;opacity:.28}.cell.on{opacity:1;outline:3px solid var(--fg);outline-offset:2px}
+.ax{position:absolute;font-size:.75rem;color:var(--mut)}.ax.x{bottom:0;left:22px}.ax.y{left:0;top:0;writing-mode:vertical-rl;transform:rotate(180deg)}
+.lamp{font:600 2.2rem Georgia,serif;margin:0 0 8px}.axis{display:grid;grid-template-columns:90px 1fr 110px;gap:10px;align-items:center;margin:6px 0}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+.note{color:var(--mut);font-size:.85rem}.warn{color:var(--o)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.card header{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}.val{font-variant-numeric:tabular-nums;font-weight:600}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;color:var(--mut);margin-top:8px}
+.spark{width:90px;height:28px;flex:none}.spark path{fill:none;stroke:var(--mut);stroke-width:1.5;vector-effect:non-scaling-stroke}
+details{margin-top:8px;font-size:.85rem}summary{cursor:pointer;color:var(--mut)}a{color:inherit}
