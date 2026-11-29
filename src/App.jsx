@@ -6,7 +6,7 @@ const COL = {Grün: 'var(--g)', Gelb: 'var(--y)', Orange: 'var(--o)', Rot: 'var(
 const heat = s => (s < 35 ? 'var(--g)' : s < 50 ? 'var(--y)' : s < 70 ? 'var(--o)' : 'var(--r)');
 const fmt = (v, d = 2) => (v == null ? '–' : v.toLocaleString('de-DE', {maximumFractionDigits: d}));
 const dt = d => new Date(d).toLocaleDateString('de-DE');
-const link = i => (i.source.type === 'fred' ? `https://fred.stlouisfed.org/series/${i.source.id}` : `https://finance.yahoo.com/quote/${i.source.symbol}`);
+const link = i => (i.source.type === 'fred' ? `https://fred.stlouisfed.org/series/${i.source.id}` : i.source.type === 'edgar' ? 'https://www.sec.gov/edgar/search/' : `https://finance.yahoo.com/quote/${i.source.symbol}`);
 
 function Spark({series}) {
   const p = series.slice(-260);
@@ -28,7 +28,7 @@ function Matrix({frag, stress}) {
   );
 }
 
-function Card({ind, r, series, err}) {
+function Card({ind, r, series, err, note}) {
   const ok = r.status === 'ok';
   return (
     <article className="card">
@@ -42,6 +42,7 @@ function Card({ind, r, series, err}) {
       </div>
       <details><summary>Details</summary>
         <p>{ind.info}</p>
+        {note && <p>{note}</p>}
         <p>Grün ab {fmt(ind.green)}{ind.unit}, Rot ab {fmt(ind.red)}{ind.unit}. Gewicht {ind.weight}.{ind.trend ? ' Score = 70 % Niveau + 30 % Trend.' : ''}</p>
         {r.date && <p>Letzter Wert vom {dt(r.date)}.</p>}
         {err && <p className="warn">{err}</p>}
@@ -79,7 +80,7 @@ export default function App() {
       {Object.entries(CLUSTERS).map(([key, c]) => (
         <section key={key}>
           <h2>{c.label} <small>{c.axis === 'stress' ? 'Stress' : 'Fragilität'}{agg.clusters[key] ? ` · Cluster-Score ${fmt(agg.clusters[key].score, 0)}` : ''}</small></h2>
-          <div className="grid">{INDICATORS.filter(i => i.cluster === key).map(i => <Card key={i.id} ind={i} r={results[i.id]} series={data.indicators?.[i.id]} err={data.errors?.[i.id]} />)}</div>
+          <div className="grid">{INDICATORS.filter(i => i.cluster === key).map(i => <Card key={i.id} ind={i} r={results[i.id]} series={data.indicators?.[i.id]} err={data.errors?.[i.id]} note={data.notes?.[i.id]} />)}</div>
         </section>
       ))}
       <section><h2>Noch nicht angebunden</h2><p className="note">{PLANNED.join(' · ')}</p></section>

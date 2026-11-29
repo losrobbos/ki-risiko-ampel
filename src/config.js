@@ -4,8 +4,9 @@ export const CLUSTERS = {
   markt: {label:'Marktstress', axis:'stress'},
   finanzierung: {label:'Finanzierungskosten', axis:'fragility'},
   energie: {label:'Energie', axis:'fragility'},
+  capex: {label:'Capex & Cashflow', axis:'fragility'},
 };
-export const PLANNED = ['Capex vs. Monetarisierung (EDGAR)','Zirkularität & Gegenparteien','Politik & Regulierung (manuell)','Bewertung & Konzentration'];
+export const PLANNED = ['Monetarisierung (Cloud-Wachstum, NVIDIA-Umsatz)','Zirkularität & Gegenparteien','Politik & Regulierung (manuell)','Bewertung & Konzentration'];
 export const INDICATORS = [
   {id:'bbb',label:'BBB-Spread',cluster:'kreditstress',weight:1.5,unit:' %-Pkt',source:{type:'fred',id:'BAMLC0A4CBBB'},green:1.3,red:2.5,trend:{days:90,green:0,red:0.5},maxAgeDays:7,
    info:'Aufschlag für BBB-Unternehmensanleihen, die Ratingklasse vieler KI-Schuldner (z. B. Oracle).'},
@@ -19,8 +20,12 @@ export const INDICATORS = [
    info:'Steigende Langfristzinsen verteuern die schuldenfinanzierte KI-Infrastruktur.'},
   {id:'sloos',label:'Kreditvergabestandards (SLOOS)',cluster:'finanzierung',weight:1,unit:' %',source:{type:'fred',id:'DRTSCILM'},green:0,red:30,maxAgeDays:140,
    info:'Netto-Anteil der Banken, die Kredite an größere Firmen verschärfen. Quartalsdaten.'},
-  {id:'power',label:'Strompreis-Inflation (y/y)',cluster:'energie',weight:1,unit:' %',source:{type:'fred',id:'CUSR0000SEHF01'},transform:'yoy',green:2,red:8,maxAgeDays:75,
+  {id:'power',label:'Strompreis-Inflation (y/y)',cluster:'energie',weight:1,unit:' %',source:{type:'fred',id:'CUSR0000SEHF01'},transform:'yoy',green:2,red:8,maxAgeDays:90,
    info:'Strompreis-CPI als Proxy für den Engpass bei Strom und die politische Reibung.'},
   {id:'gas',label:'Erdgas Henry Hub',cluster:'energie',weight:0.7,unit:' $',source:{type:'fred',id:'DHHNGSP'},green:3,red:5.5,maxAgeDays:10,
    info:'Gas ist der marginale Brennstoff für neue Rechenzentrums-Kapazität.'},
+  {id:'capex',label:'Hyperscaler: Capex / Cashflow',cluster:'capex',weight:2,unit:' %',source:{type:'edgar',tickers:['MSFT','GOOGL','AMZN','META','ORCL']},green:50,red:90,maxAgeDays:200,
+   info:'Summe der Investitionen (12 Monate) im Verhältnis zum operativen Cashflow von Microsoft, Alphabet, Amazon, Meta und Oracle. Über 100 % heißt: ohne Fremdkapital nicht finanzierbar.'},
+  {id:'orcl',label:'Oracle: Capex / Cashflow',cluster:'capex',weight:1.5,unit:' %',source:{type:'edgar',tickers:['ORCL']},green:60,red:200,maxAgeDays:200,
+   info:'Oracle ist der sichtbarste schuldenfinanzierte KI-Ausbauer und dient als Stresstest für die Branche.'},
 ];
